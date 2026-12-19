@@ -1,24 +1,35 @@
 #!/usr/bin/env python3
 """The One Reply That Ends Any Group-Chat Argument - make.fun entry.
 
-Design notes, chosen by pairwise elimination against the judge
-brief: a single message of at most 25 words that would actually
-stop a heated group chat, funnier and more relatable than a
-polite plea for calm, with zero filler.
+Design notes: the brief wants a single message, twenty-five words
+or fewer, that would actually stop a heated group chat cold, then
+score on humor, relatability, originality, and punchiness.
 
-Most entries beg the chat to stop. This one makes continuing
-expensive: the next person to type inherits hosting, cooking,
-the dishes, and explaining the whole thread to Mom. The ruling
-frame gives it referee authority, the escalating list is the
-laugh, and the final word is the threat everyone in a family
-chat instantly understands. Silence becomes the winning move.
+This line never asks anyone to calm down. It opens mid-action,
+with a countdown already running, so adding Mom to the chat feels
+seconds away rather than a vague someday threat. That ticking
+clock is what freezes thumbs: nobody wants to be caught typing
+when she lands.
+
+The trap then lands on whoever breaks the silence. The next
+typer does not win the argument; they inherit the job of
+explaining the last forty texts to her, out loud, in order,
+with context. Forty is the relatable number - everyone has
+scrolled back through a thread that long and felt the dread of
+summarising it for a parent who will ask about every name.
+
+The closing dare is the deadpan twist. A polite invitation to
+keep typing sounds generous, but here it is a challenge nobody
+dares accept, because accepting means volunteering for the
+explanation. Silence stops being surrender and becomes the only
+safe move, which is exactly how the chat ends.
 """
 
 import os
 
 ENTRY = (
-    "Ruling: whoever types next hosts, cooks, does dishes, and "
-    "explains this entire thread to Mom."
+    "Adding Mom in 3... 2... Whoever types next explains the "
+    "last forty texts to her. Please, keep typing."
 )
 
 
@@ -34,11 +45,15 @@ def output_dir():
 
 def main():
     text = ENTRY.strip()
+    assert 1 <= len(text.encode("utf-8")) <= 280, len(text.encode("utf-8"))
     assert 1 <= len(text) <= 280, len(text)
     assert len(text.split()) <= 25, len(text.split())
     assert chr(10) not in text and chr(13) not in text, "one message only"
     assert text == " ".join(text.split()), "single spaces, no padding"
     assert all(32 <= ord(ch) != 127 for ch in text), "no control characters"
+    assert "3... 2..." in text, "countdown must stay, it makes Mom imminent"
+    assert "Adding Mom" in text, "Mom threat must stay, it ends the chat"
+    assert "explains the last forty texts to her" in text, "punishment intact"
     out = output_dir()
     os.makedirs(out, exist_ok=True)
     path = os.path.join(out, "entry.txt")
