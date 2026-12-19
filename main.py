@@ -48,12 +48,18 @@ def main():
     assert 1 <= len(text.encode("utf-8")) <= 280, len(text.encode("utf-8"))
     assert 1 <= len(text) <= 280, len(text)
     assert len(text.split()) <= 25, len(text.split())
+    assert len(text.split()) == 18, "exact eighteen words, no drift"
     assert chr(10) not in text and chr(13) not in text, "one message only"
     assert text == " ".join(text.split()), "single spaces, no padding"
     assert all(32 <= ord(ch) != 127 for ch in text), "no control characters"
     assert "3... 2..." in text, "countdown must stay, it makes Mom imminent"
     assert "Adding Mom" in text, "Mom threat must stay, it ends the chat"
     assert "explains the last forty texts to her" in text, "punishment intact"
+    assert text.endswith("Please, keep typing."), "polite dare must close it"
+    assert ord(text[-1]) == 46, "entry must end on a full stop, deadpan"
+    assert text.index("3... 2...") < text.index("explains"), "countdown first"
+    assert text.index("explains") < text.index("Please"), "threat before dare"
+    assert text.startswith("Adding Mom in "), "opens mid-action, no preamble"
     out = output_dir()
     os.makedirs(out, exist_ok=True)
     path = os.path.join(out, "entry.txt")
